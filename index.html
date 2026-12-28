@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070d18" />
+    <title>PROTOCOL vs ZIL</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Protocol vs ZIL game"></canvas>
+
+      <div id="vignette"></div>
+
+      <section id="hud" class="hidden" aria-live="off">
+        <div class="hud-top">
+          <div class="brand">
+            <span class="brand-main">PROTOCOL</span>
+            <span class="brand-vs">vs</span>
+            <span class="brand-fridge">ZIL</span>
+          </div>
+          <div class="danger-panel">
+            <div class="danger-head">
+              <span>ZIL DISTANCE</span>
+              <strong id="distance">9.5 m</strong>
+            </div>
+            <div class="danger-track"><div id="dangerFill" class="danger-fill"></div></div>
+          </div>
+          <button id="restartBtn" class="btn btn-ghost btn-small" type="button">RESTART <kbd>R</kbd></button>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="stat stat-speed">
+            <div class="stat-label">SPEED</div>
+            <div class="speed-line"><span id="speed">102</span><span class="unit">km/h</span></div>
+          </div>
+          <div class="stat stat-mass">
+            <div class="stat-label">MASS</div>
+            <div class="mass-line"><span id="mass">12</span><span class="unit">kg</span></div>
+            <div id="smashTag" class="smash-tag">COLLECT 2+ JUNK TO SMASH</div>
+          </div>
+          <div class="stat stat-junk">
+            <div class="stat-label">ATTACHED JUNK</div>
+            <div class="junk-line"><span id="junk">0</span><span class="unit">/ 8</span></div>
+          </div>
+          <div class="hint">A / D or ← / → carve · SPACE hop</div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+      </section>
+
+      <section id="titleScreen" class="overlay">
+        <div class="panel title-panel">
+          <div class="eyebrow">ANTARCTIC DOWNHILL ARCADE</div>
+          <h1><span>PROTOCOL</span><em>vs</em><span class="zil-word">ZIL</span></h1>
+          <p class="tagline">One penguin. One sentient Soviet refrigerator. Zero brakes.</p>
+          <div class="rules">
+            <div class="rule"><b>01</b><span>Carve the icy chute. Keep your speed up.</span></div>
+            <div class="rule"><b>02</b><span>Ram junk. It welds to you. Every kilo makes you heavier and wobblier.</span></div>
+            <div class="rule"><b>03</b><span>Reach 38 kg of junk to smash through ice barricades. Under 38 kg, they crush your speed.</span></div>
+            <div class="rule"><b>04</b><span>ZIL closes when you slow down. Do not get caught.</span></div>
+          </div>
+          <button id="startBtn" class="btn btn-primary" type="button">START SLIDE</button>
+          <div class="key-row"><kbd>A</kbd><kbd>D</kbd> crawl / carve <span>·</span> <kbd>SPACE</kbd> hop</div>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="overlay hidden">
+        <div class="panel gameover-panel">
+          <div class="eyebrow danger">CAUGHT BY ZIL</div>
+          <h2>BACK TO THE<br /><span>PICKLES SHELF</span></h2>
+          <p id="gameOverText" class="tagline">The compressor hums a lullaby. You are now a shelf ornament.</p>
+          <div class="final-stats">
+            <div><span>DISTANCE</span><b id="finalDistance">0 m</b></div>
+            <div><span>JUNK COLLECTED</span><b id="finalJunk">0</b></div>
+            <div><span>FINAL MASS</span><b id="finalMass">12 kg</b></div>
+          </div>
+          <button id="againBtn" class="btn btn-primary" type="button">SLIDE AGAIN <kbd>R</kbd></button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
